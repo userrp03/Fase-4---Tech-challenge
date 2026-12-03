@@ -1,0 +1,32 @@
+{
+  "ausentes": [
+    "video",
+    "vitais",
+    "prescricao",
+    "mobilidade"
+  ],
+  "contribuicoes": [
+    {
+      "confianca": 0.85,
+      "evidencias": [
+        "shimmer=0.452"
+      ],
+      "modalidade": "audio",
+      "peso_base": 0.25,
+      "peso_efetivo": 1.0,
+      "score": 0.668
+    },
+    {
+      "confianca": 0.0,
+      "evidencias": [],
+      "modalidade": "texto",
+      "peso_base": 0.1,
+      "peso_efetivo": 0.0,
+      "score": 0.0
+    }
+  ],
+  "divergencia": "Confirmação de sensor precede escalada: modalidades discordam em nível.",
+  "nivel": "ALERTA",
+  "paciente": "paciente_03",
+  "risco": 0.668
+}

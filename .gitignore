@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.cache/
+models/**/*.pt
+models/**/*.onnx
+models/**/*.pth
+data/**/*.wav
+data/**/*.mp4
+data/**/*.avi
+*.zip
+.coverage
+.pytest_cache/

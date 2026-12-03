@@ -1,0 +1,55 @@
+{
+  "ausentes": [
+    "mobilidade"
+  ],
+  "contribuicoes": [
+    {
+      "confianca": 0.95,
+      "evidencias": [
+        "Amplitude caiu de baseline 74.1 para 48.4"
+      ],
+      "modalidade": "video",
+      "peso_base": 0.25,
+      "peso_efetivo": 0.5277777777777778,
+      "score": 0.3467866323907456
+    },
+    {
+      "confianca": 0.85,
+      "evidencias": [
+        "shimmer=0.452"
+      ],
+      "modalidade": "audio",
+      "peso_base": 0.25,
+      "peso_efetivo": 0.47222222222222227,
+      "score": 1.0
+    },
+    {
+      "confianca": 0.0,
+      "evidencias": [],
+      "modalidade": "vitais",
+      "peso_base": 0.25,
+      "peso_efetivo": 0.0,
+      "score": 0.0
+    },
+    {
+      "confianca": 0.0,
+      "evidencias": [],
+      "modalidade": "texto",
+      "peso_base": 0.1,
+      "peso_efetivo": 0.0,
+      "score": 0.0
+    },
+    {
+      "confianca": 0.0,
+      "evidencias": [],
+      "modalidade": "prescricao",
+      "peso_base": 0.1,
+      "peso_efetivo": 0.0,
+      "score": 0.0
+    }
+  ],
+  "divergencia": "Confirmação de sensor precede escalada: modalidades discordam em nível.",
+  "nivel": "ALERTA",
+  "paciente": "paciente_01",
+  "risco": 0.6552485004284491
+}

@@ -1,0 +1,43 @@
+{
+  "features": {
+    "f0_hz": 441.0,
+    "hnr_db": 6.8767838133727635e-06,
+    "jitter": 1.4734706058895013,
+    "proporcao_pausa": 0.047875,
+    "shimmer": 0.451749949655017,
+    "taxa_articulacao": 2.3333333333333335
+  },
+  "hipoteses": [
+    {
+      "evidencias": [
+        "jitter=1.473"
+      ],
+      "nome": "fadiga_vocal",
+      "score": 0.245
+    },
+    {
+      "evidencias": [
+        "shimmer=0.452"
+      ],
+      "nome": "disartria",
+      "score": 0.668
+    },
+    {
+      "evidencias": [
+        "termos respiratórios afirmados=0"
+      ],
+      "nome": "desconforto_respiratorio",
+      "score": 0.012
+    }
+  ],
+  "provider": "offline(cache)",
+  "sentimento": "neutro",
+  "termos": [
+    {
+      "afirmado": false,
+      "categoria": "cardiovascular",
+      "termo": "dor no peito"
+    }
+  ],
+  "transcricao": "Estou estável e sem dor no peito."
+}

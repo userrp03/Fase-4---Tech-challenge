@@ -1,0 +1,26 @@
+[
+  {
+    "confianca": 0.95,
+    "evidencias": [
+      "Amplitude caiu de baseline 74.1 para 48.4"
+    ],
+    "modalidade": "video",
+    "nivel": "ATENCAO",
+    "paciente": "paciente_01",
+    "score": 0.3467866323907456,
+    "timestamp": "2026-01-01T00:00:22+00:00",
+    "tipo": "queda_amplitude"
+  },
+  {
+    "confianca": 0.95,
+    "evidencias": [
+      "Assimetria subiu de baseline 6.3 para 24.8"
+    ],
+    "modalidade": "video",
+    "nivel": "ALERTA",
+    "paciente": "paciente_01",
+    "score": 0.4628571428571429,
+    "timestamp": "2026-01-01T00:00:24+00:00",
+    "tipo": "aumento_assimetria"
+  }
+]

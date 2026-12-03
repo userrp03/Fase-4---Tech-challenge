@@ -1,0 +1,44 @@
+{
+  "ausentes": [
+    "video",
+    "audio"
+  ],
+  "contribuicoes": [
+    {
+      "confianca": 0.0,
+      "evidencias": [],
+      "modalidade": "vitais",
+      "peso_base": 0.25,
+      "peso_efetivo": 0.0,
+      "score": 0.0
+    },
+    {
+      "confianca": 0.0,
+      "evidencias": [],
+      "modalidade": "texto",
+      "peso_base": 0.1,
+      "peso_efetivo": 0.0,
+      "score": 0.0
+    },
+    {
+      "confianca": 0.0,
+      "evidencias": [],
+      "modalidade": "prescricao",
+      "peso_base": 0.1,
+      "peso_efetivo": 0.0,
+      "score": 0.0
+    },
+    {
+      "confianca": 0.0,
+      "evidencias": [],
+      "modalidade": "mobilidade",
+      "peso_base": 0.05,
+      "peso_efetivo": 0.0,
+      "score": 0.0
+    }
+  ],
+  "divergencia": "Modalidades coerentes ou fonte única.",
+  "nivel": "INFO",
+  "paciente": "paciente_02",
+  "risco": 0.0
+}

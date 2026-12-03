@@ -1,0 +1,53 @@
+{
+  "features": {
+    "f0_hz": 416.0,
+    "hnr_db": 3.7110257220872982e-06,
+    "jitter": 1.4765269517586228,
+    "proporcao_pausa": 0.0470625,
+    "shimmer": 0.4520112472706008,
+    "taxa_articulacao": 4.0
+  },
+  "hipoteses": [
+    {
+      "evidencias": [
+        "jitter=1.477"
+      ],
+      "nome": "fadiga_vocal",
+      "score": 0.945
+    },
+    {
+      "evidencias": [
+        "shimmer=0.452"
+      ],
+      "nome": "disartria",
+      "score": 1.0
+    },
+    {
+      "evidencias": [
+        "termos respiratórios afirmados=1"
+      ],
+      "nome": "desconforto_respiratorio",
+      "score": 0.462
+    }
+  ],
+  "provider": "offline(cache)",
+  "sentimento": "neutro",
+  "termos": [
+    {
+      "afirmado": true,
+      "categoria": "respiratorio",
+      "termo": "falta de ar"
+    },
+    {
+      "afirmado": true,
+      "categoria": "cardiovascular",
+      "termo": "dor no peito"
+    },
+    {
+      "afirmado": true,
+      "categoria": "fadiga",
+      "termo": "cansado"
+    }
+  ],
+  "transcricao": "Estou com falta de ar e muito cansado, dor no peito continua."
+}
