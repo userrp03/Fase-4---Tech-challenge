@@ -65,7 +65,7 @@ src/medmonitor/
   adapters/      Azure, YOLO, scikit-learn, datasets, armazenamento
   interfaces/    CLI, API e dashboard
   config/        configuração tipada e logging
-tests/           unit/ e integration/
+tests/           testes unitários
 docs/            plano, arquitetura e guia do Azure
 ```
 

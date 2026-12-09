@@ -60,11 +60,9 @@ files = ["src", "tests"]
 # ---------------------------------------------------------------- pytest
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra --strict-markers --cov=medmonitor --cov-report=term-missing"
+addopts = "-ra --strict-markers --import-mode=importlib --cov=medmonitor --cov-report=term-missing"
 markers = [
   "unit: testes rapidos, sem rede e sem arquivos externos",
-  "integration: exercitam varios componentes juntos",
-  "azure: exigem credenciais Azure reais (ignorados por padrao)",
 ]
 
 [tool.coverage.run]
