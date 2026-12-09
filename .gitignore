@@ -1,0 +1,44 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# --- Ferramentas de qualidade ---
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# --- Segredos e configuração local (NUNCA commitar) ---
+.env
+.env.*
+!.env.example
+
+# --- Dados e artefatos pesados (baixados por scripts, nunca versionados) ---
+data/*
+!data/.gitkeep
+models/*
+!models/.gitkeep
+*.pt
+*.onnx
+*.tflite
+*.wav
+*.mp4
+*.avi
+*.zip
+
+# --- Saídas geradas em execução ---
+outputs/
+.cache/
+
+# --- Editor / SO ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
