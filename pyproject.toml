@@ -1,0 +1,73 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "medmonitor"
+version = "0.1.0"
+description = "Monitoramento multimodal de pacientes (video, audio e dados clinicos) com deteccao de anomalias."
+requires-python = ">=3.12"
+dependencies = [
+  "pydantic>=2.9,<3",
+  "pydantic-settings>=2.5,<3",
+  "httpx>=0.27,<1",
+  "structlog>=24.4",
+]
+
+# Cada etapa do plano acrescenta aqui o seu extra (anomaly, audio, video, api),
+# para que quem so precisa de uma parte nao instale tudo (ex.: ultralytics).
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3",
+  "pytest-cov>=5.0",
+  "ruff>=0.6",
+  "mypy>=1.11",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/medmonitor"]
+
+# ---------------------------------------------------------------- ruff
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+  "E", "W",   # pycodestyle
+  "F",        # pyflakes
+  "I",        # isort
+  "N",        # pep8-naming
+  "UP",       # pyupgrade
+  "B",        # bugbear
+  "C4",       # comprehensions
+  "SIM",      # simplify
+  "S",        # bandit (seguranca)
+  "PT",       # pytest style
+  "RUF",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]  # assert e segredos falsos sao normais em testes
+
+# ---------------------------------------------------------------- mypy
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["src", "tests"]
+
+# ---------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --cov=medmonitor --cov-report=term-missing"
+markers = [
+  "unit: testes rapidos, sem rede e sem arquivos externos",
+  "integration: exercitam varios componentes juntos",
+  "azure: exigem credenciais Azure reais (ignorados por padrao)",
+]
+
+[tool.coverage.run]
+source = ["medmonitor"]
+branch = true
