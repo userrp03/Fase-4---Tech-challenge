@@ -21,10 +21,8 @@ htmlcov/
 !.env.example
 
 # --- Dados e artefatos pesados (baixados por scripts, nunca versionados) ---
-data/*
-!data/.gitkeep
-models/*
-!models/.gitkeep
+data/
+models/
 *.pt
 *.onnx
 *.tflite
