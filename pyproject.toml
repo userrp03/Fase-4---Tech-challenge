@@ -11,7 +11,6 @@ dependencies = [
   "pydantic>=2.9,<3",
   "pydantic-settings>=2.5,<3",
   "httpx>=0.27,<1",
-  "structlog>=24.4",
 ]
 
 # Cada etapa do plano acrescenta aqui o seu extra (anomaly, audio, video, api),

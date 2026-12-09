@@ -10,8 +10,6 @@ import pytest
 from medmonitor.config.settings import Settings, get_settings
 
 _ENV_VARS = (
-    "APP_ENV",
-    "LOG_LEVEL",
     "DATA_DIR",
     "AZURE_SPEECH_KEY",
     "AZURE_SPEECH_REGION",

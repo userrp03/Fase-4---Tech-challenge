@@ -15,7 +15,6 @@ def test_defaults_have_azure_unconfigured() -> None:
 
     assert settings.azure_speech_credentials() is None
     assert settings.azure_language_credentials() is None
-    assert settings.app_env == "development"
 
 
 def test_blank_values_from_env_example_mean_not_configured(

@@ -44,6 +44,6 @@ para Azure Service Bus/Kafka, com escala horizontal por modalidade, só exige um
 
 - **Código** em inglês e ASCII; **documentação** em português.
 - **Configuração** nunca é lida no import; sempre via `get_settings()`.
-- **Segredos** em `SecretStr`; o logger mascara campos sensíveis automaticamente.
+- **Segredos** em `SecretStr`: não aparecem em `repr` nem em logs.
 - **Dados e modelos** nunca vão para o git (`data/`, `models/`); são baixados por script, com SHA-256 verificado.
 - **Testes** isolados do ambiente real (`tests/conftest.py` limpa variáveis e não lê o `.env` do desenvolvedor).
