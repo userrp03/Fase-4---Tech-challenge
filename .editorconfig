@@ -1,15 +1,26 @@
+# Padroniza o editor para todo mundo que mexe no projeto
+# esta é a configuração da raiz: não procura outra acima
 root = true
 
+# vale para todos os arquivos
 [*]
+# usa UTF-8 (aceita acentos)
 charset = utf-8
+# fim de linha LF
 end_of_line = lf
+# sempre termina o arquivo com uma linha em branco
 insert_final_newline = true
+# tira espaços sobrando no fim das linhas
 trim_trailing_whitespace = true
+# indenta com espaços (não com tab)
 indent_style = space
+# 4 espaços por nível
 indent_size = 4
 
+# nesses tipos de arquivo, 2 espaços por nível
 [*.{yml,yaml,json,toml}]
 indent_size = 2
 
+# no Markdown, espaço no fim da linha pode ser quebra de linha, então não tira
 [*.md]
 trim_trailing_whitespace = false

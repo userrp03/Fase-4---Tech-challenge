@@ -1,38 +1,56 @@
+# ---------------------------------------------------------------- build
 [build-system]
+# ferramenta usada para empacotar o projeto
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
+# ---------------------------------------------------------------- projeto
 [project]
+# nome do pacote
 name = "medmonitor"
+# versão atual
 version = "0.1.0"
 description = "Monitoramento multimodal de pacientes (video, audio e dados clinicos) com deteccao de anomalias."
+# versão mínima do Python
 requires-python = ">=3.12"
+# bibliotecas que o projeto precisa para funcionar
 dependencies = [
+  # validação de dados e configuração
   "pydantic>=2.9,<3",
   "pydantic-settings>=2.5,<3",
+  # chamadas HTTP
   "httpx>=0.27,<1",
 ]
 
 # Cada etapa do plano acrescenta aqui o seu extra (anomaly, audio, video, api),
 # para que quem so precisa de uma parte nao instale tudo (ex.: ultralytics).
 [project.optional-dependencies]
+# ferramentas só para quem desenvolve (instale com: pip install -e ".[dev]")
 dev = [
+  # testes e cobertura
   "pytest>=8.3",
   "pytest-cov>=5.0",
+  # lint e formatação
   "ruff>=0.6",
+  # checagem de tipos
   "mypy>=1.11",
 ]
 
 [tool.hatch.build.targets.wheel]
+# pasta com o código que entra no pacote
 packages = ["src/medmonitor"]
 
 # ---------------------------------------------------------------- ruff
 [tool.ruff]
+# tamanho máximo de linha
 line-length = 100
+# versão do Python usada nas regras
 target-version = "py312"
+# pastas com código nosso (ajuda a ordenar os imports)
 src = ["src", "tests"]
 
 [tool.ruff.lint]
+# grupos de regras ligados
 select = [
   "E", "W",   # pycodestyle
   "F",        # pyflakes
@@ -53,18 +71,27 @@ select = [
 # ---------------------------------------------------------------- mypy
 [tool.mypy]
 python_version = "3.12"
+# modo mais rígido de checagem de tipos
 strict = true
+# plugin que entende o pydantic
 plugins = ["pydantic.mypy"]
+# pastas checadas
 files = ["src", "tests"]
 
 # ---------------------------------------------------------------- pytest
 [tool.pytest.ini_options]
+# onde ficam os testes
 testpaths = ["tests"]
+# opções usadas sempre: resumo, marcadores estritos, import por arquivo e relatório de cobertura
 addopts = "-ra --strict-markers --import-mode=importlib --cov=medmonitor --cov-report=term-missing"
+# marcadores permitidos
 markers = [
   "unit: testes rapidos, sem rede e sem arquivos externos",
 ]
 
+# ---------------------------------------------------------------- cobertura
 [tool.coverage.run]
+# código medido pela cobertura
 source = ["medmonitor"]
+# mede também os ramos do if/else
 branch = true

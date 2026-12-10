@@ -1,1 +1,1 @@
-"""Typed, environment-driven configuration (12-factor). Nothing is read at import time."""
+"""Configuração tipada, vinda do ambiente (12-factor). Nada é lido na hora do import."""

@@ -1,5 +1,5 @@
-"""Adapters: concrete implementations of ports (Azure, YOLO, scikit-learn, storage...).
+"""Adaptadores: implementações concretas das portas (Azure, YOLO, scikit-learn, armazenamento...).
 
-Dependency rule: may import `medmonitor.domain`, `medmonitor.ports` and
-`medmonitor.config`. Swapping a technology means writing a new adapter, nothing else.
+Regra de dependência: pode importar ``medmonitor.domain``, ``medmonitor.ports`` e
+``medmonitor.config``. Trocar uma tecnologia é escrever um adaptador novo, e só isso.
 """

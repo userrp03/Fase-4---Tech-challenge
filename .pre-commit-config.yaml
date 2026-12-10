@@ -1,21 +1,31 @@
 # Ganchos executados antes de cada commit.
 # Ativar uma vez:  python -m pip install pre-commit && pre-commit install
 repos:
+  # verificações gerais de arquivos
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
+      # confere se os arquivos YAML estão válidos
       - id: check-yaml
+      # confere se os arquivos TOML estão válidos
       - id: check-toml
+      # garante uma linha em branco no fim do arquivo
       - id: end-of-file-fixer
+      # tira espaços sobrando no fim das linhas (menos em .md, onde dois espaços quebram a linha)
       - id: trailing-whitespace
         args: [--markdown-linebreak-ext=md]
+      # impede commit de arquivo maior que 500 KB
       - id: check-added-large-files
         args: [--maxkb=500]
+      # impede commit de chave privada por engano
       - id: detect-private-key
 
+  # ruff: confere e formata o código Python
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.17.6
     hooks:
+      # procura problemas e já corrige o que der
       - id: ruff
         args: [--fix]
+      # formata o código
       - id: ruff-format

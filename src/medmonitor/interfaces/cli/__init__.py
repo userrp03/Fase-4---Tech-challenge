@@ -1,1 +1,1 @@
-"""Command-line entry points (run with `python -m medmonitor.interfaces.cli.<name>`)."""
+"""Comandos de terminal (rode com ``python -m medmonitor.interfaces.cli.<nome>``)."""

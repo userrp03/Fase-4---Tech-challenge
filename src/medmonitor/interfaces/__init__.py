@@ -1,5 +1,5 @@
-"""Interfaces: entry points of the system (CLI, HTTP API, dashboard).
+"""Interfaces: pontos de entrada do sistema (linha de comando, API HTTP, dashboard).
 
-Dependency rule: composition root. It is the only layer allowed to import every
-other one, wiring adapters into use cases.
+Regra de dependência: é a raiz de composição. É a única camada que pode importar todas as
+outras, ligando os adaptadores aos casos de uso.
 """

@@ -1,5 +1,5 @@
-"""Domain layer: entities and value objects of the problem (Finding, Alert, risk...).
+"""Camada de domínio: entidades e objetos de valor do problema (Finding, Alert, risco...).
 
-Dependency rule: pure Python only. It must not import any other medmonitor layer
-nor any third-party library that does I/O.
+Regra de dependência: só Python puro. Não pode importar outra camada do medmonitor
+nem biblioteca de terceiros que faça entrada/saída.
 """

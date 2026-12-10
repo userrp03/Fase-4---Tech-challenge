@@ -1,5 +1,5 @@
-"""Application layer: use cases that orchestrate the domain through ports.
+"""Camada de aplicação: casos de uso que orquestram o domínio por meio das portas.
 
-Dependency rule: may import `medmonitor.domain` and `medmonitor.ports`. It never
-knows which concrete technology (Azure, YOLO, scikit-learn...) sits behind a port.
+Regra de dependência: pode importar ``medmonitor.domain`` e ``medmonitor.ports``. Ela nunca
+sabe qual tecnologia concreta (Azure, YOLO, scikit-learn...) está atrás de uma porta.
 """

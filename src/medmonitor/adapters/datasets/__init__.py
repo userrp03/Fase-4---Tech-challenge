@@ -1,1 +1,1 @@
-"""Download of the public datasets used by the project (never committed to git)."""
+"""Download dos datasets públicos usados no projeto (nunca vão para o git)."""

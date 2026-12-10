@@ -1,6 +1,6 @@
-"""Ports: interfaces (typing.Protocol) that the application needs from the outside world.
+"""Portas: interfaces (typing.Protocol) que a aplicação precisa do mundo externo.
 
-Examples: Transcriber, TextAnalyzer, PoseEstimator, AlertSink, EventBus.
+Exemplos: Transcriber, TextAnalyzer, PoseEstimator, AlertSink, EventBus.
 
-Dependency rule: may import only `medmonitor.domain`.
+Regra de dependência: só pode importar ``medmonitor.domain``.
 """
