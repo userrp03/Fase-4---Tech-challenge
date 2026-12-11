@@ -6,7 +6,8 @@ de anomalias.
 
 > Projeto acadêmico. Não é dispositivo médico e não substitui decisão clínica.
 
-**Estado atual:** Etapa 0 (fundação) concluída. Veja o [plano](docs/PLANO.md).
+**Estado atual:** Etapa 0 (fundação) concluída; Etapa 1 (anomalias e alertas) em andamento.
+Veja o [plano](docs/PLANO.md).
 
 ## Pré-requisitos
 
@@ -38,10 +39,14 @@ Passo a passo completo, com o local de cada valor no portal: [docs/azure.md](doc
 ```powershell
 python -m medmonitor.interfaces.cli.download_data --list
 python -m medmonitor.interfaces.cli.download_data mimic-iv-demo
+python -m medmonitor.interfaces.cli.download_data wearable-exercise-frailty
 ```
 
 Os arquivos vão para `data/raw/<dataset>` (ignorado pelo git) com SHA-256 verificado.
 Reexecutar só baixa o que falta.
+
+O `wearable-exercise-frailty` completo tem 2,5 GB, então o padrão baixa só um subconjunto
+(8 registros do acelerômetro, 103 MB). Para mudar: `--limit-records N`, `--only acc/` ou `--full`.
 
 ## Qualidade
 
