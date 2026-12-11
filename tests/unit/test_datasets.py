@@ -16,9 +16,11 @@ import pytest
 from medmonitor.adapters.datasets.catalog import CATALOG, DatasetSpec
 from medmonitor.adapters.datasets.downloader import (
     ChecksumError,
+    NoMatchError,
     UnsafePathError,
     download_dataset,
     parse_sha256sums,
+    select_entries,
     sha256_of,
 )
 
@@ -171,6 +173,68 @@ def test_sha256_of_matches_hashlib(tmp_path: Path) -> None:
     assert sha256_of(path) == _sha(b"abc" * 100_000)
 
 
+# manifesto de exemplo: 2 pastas, 3 arquivos por registro, e arquivos na raiz
+_ENTRIES = {
+    "LICENSE.txt": "0" * 64,
+    "subject-info.csv": "1" * 64,
+    "acc/001_1_acc.dat": "2" * 64,
+    "acc/001_1_acc.hea": "3" * 64,
+    "acc/001_1_acc.atr": "4" * 64,
+    "acc/012_1_acc.dat": "5" * 64,
+    "acc/012_1_acc.hea": "6" * 64,
+    "ecg/001_1_ecg.dat": "7" * 64,
+}
+
+
+def test_select_entries_without_filters_keeps_everything() -> None:
+    assert select_entries(_ENTRIES) == _ENTRIES
+
+
+def test_select_entries_only_keeps_matching_folder_and_root_files() -> None:
+    selected = select_entries(_ENTRIES, only=["acc/"])
+
+    # a pasta ecg/ saiu; os arquivos da raiz continuam
+    assert "ecg/001_1_ecg.dat" not in selected
+    assert {"LICENSE.txt", "subject-info.csv"} <= set(selected)
+    assert sum(name.startswith("acc/") for name in selected) == 5
+
+
+def test_select_entries_limit_keeps_first_records_with_all_their_files() -> None:
+    selected = select_entries(_ENTRIES, only=["acc/"], limit_records=1)
+
+    # o registro 001_1 vem inteiro (3 arquivos); o 012_1 fica de fora
+    acc_files = sorted(name for name in selected if name.startswith("acc/"))
+    assert acc_files == ["acc/001_1_acc.atr", "acc/001_1_acc.dat", "acc/001_1_acc.hea"]
+    assert "LICENSE.txt" in selected
+
+
+def test_select_entries_rejects_filter_that_matches_nothing() -> None:
+    # prefixo digitado errado: melhor avisar do que baixar só os arquivos da raiz
+    with pytest.raises(NoMatchError):
+        select_entries(_ENTRIES, only=["accel/"])
+
+
+def test_download_with_filters_fetches_only_selected_files(tmp_path: Path) -> None:
+    files = {"README.txt": b"r", "acc/a_1.dat": b"1", "acc/b_1.dat": b"2", "ecg/a_1.dat": b"3"}
+
+    report = download_dataset(SPEC, tmp_path, _server(files), only=["acc/"], limit_records=1)
+
+    assert set(report.downloaded) == {"README.txt", "acc/a_1.dat"}
+    assert not (tmp_path / "ecg").exists()
+
+
+def test_skip_files_are_never_downloaded_but_others_are_still_verified(tmp_path: Path) -> None:
+    # LICENSE.txt chega vazio do servidor (SHA-256 do manifesto não bate): está em skip_files
+    spec = DatasetSpec("demo", "Demo", BASE, "CC0", "tests", skip_files=("LICENSE.txt",))
+    manifest = f"{_sha(b'real license')}  LICENSE.txt\n{_sha(b'data')}  a.txt"
+    server = _server({"LICENSE.txt": b"", "a.txt": b"data"}, manifest)
+
+    report = download_dataset(spec, tmp_path, server)
+
+    assert report.downloaded == ("a.txt",)
+    assert not (tmp_path / "LICENSE.txt").exists()
+
+
 def test_catalog_entries_are_well_formed() -> None:
     for name, spec in CATALOG.items():
         # a chave do dicionário é igual ao nome do dataset
@@ -180,3 +244,6 @@ def test_catalog_entries_are_well_formed() -> None:
         assert spec.base_url.endswith("/")
         # o endereço do manifesto é o base + nome do arquivo
         assert spec.manifest_url == f"{spec.base_url}SHA256SUMS.txt"
+        # os prefixos padrão são pastas (terminam com "/") e o limite, se existir, é positivo
+        assert all(prefix.endswith("/") for prefix in spec.default_only)
+        assert spec.default_limit_records is None or spec.default_limit_records > 0

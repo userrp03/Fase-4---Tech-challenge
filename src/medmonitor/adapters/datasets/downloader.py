@@ -14,8 +14,8 @@ import hashlib
 # os: usado para trocar o arquivo temporário pelo final
 import os
 
-# Callable: tipo de uma função recebida como parâmetro
-from collections.abc import Callable
+# Callable: tipo de uma função recebida como parâmetro; Sequence: tipo de uma lista
+from collections.abc import Callable, Sequence
 
 # dataclass: cria classes simples só para guardar dados
 from dataclasses import dataclass
@@ -40,6 +40,10 @@ class ChecksumError(RuntimeError):
 
 class UnsafePathError(ValueError):
     """O manifesto aponta para fora da pasta de destino (ataque de path traversal)."""
+
+
+class NoMatchError(ValueError):
+    """O filtro ``only`` não bate com nenhum arquivo do dataset (provável erro de digitação)."""
 
 
 # frozen: não deixa alterar depois de criado; slots: usa menos memória
@@ -71,6 +75,45 @@ def parse_sha256sums(text: str) -> dict[str, str]:
         # guarda o SHA-256 em minúsculas para comparar sem erro
         entries[name] = digest.lower()
     return entries
+
+
+def _record_of(name: str) -> str:
+    # um "registro" agrupa os arquivos com o mesmo nome e extensões diferentes
+    # (ex: acc/001_1_acc.dat, .hea e .atr formam o registro acc/001_1_acc)
+    return name.rsplit(".", 1)[0]
+
+
+def select_entries(
+    entries: dict[str, str],
+    only: Sequence[str] = (),
+    limit_records: int | None = None,
+) -> dict[str, str]:
+    """Escolhe quais arquivos do manifesto serão baixados.
+
+    - ``only``: prefixos de pasta (ex: ``"acc/"``); só arquivos dentro de pastas que comecem
+      com algum deles são mantidos.
+    - ``limit_records``: mantém só os N primeiros registros (em ordem alfabética).
+    - Arquivos da raiz (README, LICENSE, tabelas pequenas) são sempre mantidos.
+    """
+    # arquivos da raiz não têm "/" no nome
+    selected = {
+        name: digest
+        for name, digest in entries.items()
+        if "/" not in name or not only or name.startswith(tuple(only))
+    }
+    # se pediu filtro e nenhuma pasta bateu, provavelmente digitou errado: avisa
+    if only and not any("/" in name for name in selected):
+        msg = f"no file in the dataset starts with any of {list(only)}"
+        raise NoMatchError(msg)
+    if limit_records is not None:
+        # primeiros N registros, em ordem alfabética
+        kept = sorted({_record_of(n) for n in selected if "/" in n})[:limit_records]
+        selected = {
+            name: digest
+            for name, digest in selected.items()
+            if "/" not in name or _record_of(name) in kept
+        }
+    return selected
 
 
 def sha256_of(path: Path) -> str:
@@ -126,17 +169,23 @@ def download_dataset(
     client: httpx.Client,
     *,
     force: bool = False,
+    only: Sequence[str] = (),
+    limit_records: int | None = None,
     on_file: Callable[[str, str], None] | None = None,
 ) -> DownloadReport:
-    """Baixa todos os arquivos de ``spec`` para ``destination``.
+    """Baixa os arquivos de ``spec`` para ``destination`` (todos, ou só os escolhidos).
 
+    ``only`` e ``limit_records`` restringem a seleção (veja ``select_entries``).
     ``on_file(nome, acao)`` é chamada para cada arquivo, com acao ``"download"`` ou
     ``"skip"``, para quem chamou poder mostrar o progresso.
     """
     # baixa a lista de arquivos com os SHA-256
     manifest = client.get(spec.manifest_url)
     manifest.raise_for_status()
-    entries = parse_sha256sums(manifest.text)
+    # aplica o filtro antes de baixar qualquer arquivo
+    entries = select_entries(parse_sha256sums(manifest.text), only, limit_records)
+    # tira os arquivos que o catálogo marcou como defeituosos no servidor
+    entries = {name: digest for name, digest in entries.items() if name not in spec.skip_files}
 
     downloaded: list[str] = []
     skipped: list[str] = []
